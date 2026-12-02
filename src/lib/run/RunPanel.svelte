@@ -132,7 +132,9 @@
 		let cleanup = () => {};
 		let gone = false;
 		// xterm needs a browser, so it loads here and never during prerendering
-		Promise.all([import('@xterm/xterm'), import('@xterm/addon-fit')]).then(([x, f]) => {
+		// the font first: xterm measures its cell size once, when it opens
+		const font = document.fonts?.load('14px "Recursive Mono"').catch(() => {});
+		Promise.all([import('@xterm/xterm'), import('@xterm/addon-fit'), font]).then(([x, f]) => {
 			if (!gone) cleanup = mountTerminal(x.Terminal, f.FitAddon);
 		});
 		return () => {

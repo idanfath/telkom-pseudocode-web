@@ -15,6 +15,7 @@
 	import type { Diagnostic } from 'telkom-pseudocode';
 	import { pseudocode, pseudoHighlighter } from './language';
 	import { pseudoFeatures, pseudoLint, toPos } from './features';
+	import { pseudoTheme } from './theme';
 
 	interface Props {
 		value: string;
@@ -62,6 +63,7 @@
 					closeBrackets(),
 					highlightActiveLine(),
 					highlightSelectionMatches(),
+					pseudoTheme,
 					syntaxHighlighting(pseudoHighlighter),
 					lintGutter(),
 					pseudocode(),

@@ -1,73 +1,151 @@
-/* Site tokens. Light by default; dark follows the system unless the page sets data-theme. */
-:root {
-	--font-ui: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
-	--font-mono: ui-monospace, 'Cascadia Code', 'JetBrains Mono', Menlo, Consolas, monospace;
+/* Site tokens and base styles.
+   The look: squared exercise paper (the course's exams are written by hand on it), ballpoint
+   ink, Telkom red. One typeface, Recursive: linear sans for the interface, linear mono for
+   code, and its casual (handwritten) mono for the landing headline and code comments.
+   Light by default; dark follows the system unless the page sets data-theme. */
+/* three cuts of Recursive (SIL OFL), made by scripts/make-fonts.py */
+@font-face {
+	font-family: 'Recursive Sans';
+	src: url('./lib/assets/fonts/recursive-sans.woff2') format('woff2');
+	font-weight: 400 800;
+	font-display: swap;
+}
+@font-face {
+	font-family: 'Recursive Mono';
+	src: url('./lib/assets/fonts/recursive-mono.woff2') format('woff2');
+	font-weight: 400 800;
+	font-display: swap;
+}
+@font-face {
+	font-family: 'Recursive Mono Casual';
+	src: url('./lib/assets/fonts/recursive-casual.woff2') format('woff2');
+	font-weight: 400 800;
+	font-display: swap;
+}
 
-	--bg: #f7f5f2;
+:root {
+	--font-ui: 'Recursive Sans', system-ui, sans-serif;
+	--font-mono: 'Recursive Mono', ui-monospace, Menlo, Consolas, monospace;
+	--font-hand: 'Recursive Mono Casual', 'Recursive Mono', ui-monospace, monospace;
+
+	--paper: #f5f7fa;
 	--surface: #ffffff;
-	--fg: #1d1b19;
-	--muted: #6b655f;
-	--line: #e2ddd6;
-	--accent: #c41e34;
-	--accent-fg: #ffffff;
+	--ink: #16213e;
+	--pencil: #5e6675;
+	--rule: #d9e2ee;
+	--rule-strong: #b9c6d6;
+	--grid: #e3eaf3;
+	--red: #c41e34;
+	--red-ink: #ffffff;
+	--red-soft: #fbe9ec;
 	--danger: #c41e34;
-	--warn: #b7791f;
-	--ok: #2f7d4f;
-	--shadow: 0 6px 24px rgb(0 0 0 / 0.08);
+	--warn: #9a6400;
+	--ok: #1e7a4c;
+	--focus: #1f4fa8;
+	--shadow: 0 1px 0 var(--rule), 0 12px 32px -16px rgb(22 33 62 / 0.25);
 
 	--code-bg: #ffffff;
-	--code-fg: #24292f;
-	--code-muted: #8c8680;
-	--code-active: #f6f2ec;
-	--code-selection: #f3cdd3;
-	--code-match: #fbe7ea;
+	--code-fg: #16213e;
+	--code-muted: #8a93a3;
+	--code-active: #f3f6fa;
+	--code-selection: #cfdcf3;
+	--code-match: #fbe2e6;
 
-	--syn-keyword: #b0172e;
-	--syn-structure: #8a1022;
-	--syn-type: #1f6f8b;
-	--syn-operator: #9a4f00;
-	--syn-number: #6f42c1;
-	--syn-string: #2f7d4f;
-	--syn-comment: #8c8680;
-	--syn-def: #1d1b19;
-	--syn-function: #0b5394;
+	--syn-keyword: #b3172d;
+	--syn-structure: #8e0f22;
+	--syn-type: #0f5e7a;
+	--syn-operator: #8a4b00;
+	--syn-number: #6b3fa0;
+	--syn-string: #23744a;
+	--syn-comment: #6f7a8c;
+	--syn-def: #16213e;
+	--syn-function: #1f4fa8;
 
+	/* older names, kept so components read one vocabulary */
+	--bg: var(--paper);
+	--fg: var(--ink);
+	--muted: var(--pencil);
+	--line: var(--rule);
+	--accent: var(--red);
+	--accent-fg: var(--red-ink);
+
+	--radius: 6px;
 	color-scheme: light;
 }
 
 @media (prefers-color-scheme: dark) {
 	:root:not([data-theme='light']) {
-		--bg: #141312;
-		--surface: #1c1a19;
-		--fg: #ece8e3;
-		--muted: #a39c95;
-		--line: #2e2b29;
-		--accent: #ff5a6e;
-		--accent-fg: #1a0b0e;
+		--paper: #14181f;
+		--surface: #1a1f28;
+		--ink: #e4e9f2;
+		--pencil: #9aa4b5;
+		--rule: #2a3140;
+		--rule-strong: #3a4356;
+		--grid: #1c222c;
+		--red: #ff5c70;
+		--red-ink: #1a0b0e;
+		--red-soft: #3a1d24;
 		--danger: #ff6b7d;
-		--warn: #e3b341;
+		--warn: #e8b44c;
 		--ok: #5cc28a;
-		--shadow: 0 6px 24px rgb(0 0 0 / 0.4);
+		--focus: #8ab4ff;
+		--shadow: 0 1px 0 var(--rule), 0 16px 40px -18px rgb(0 0 0 / 0.7);
 
-		--code-bg: #191817;
-		--code-fg: #e6e1dc;
-		--code-muted: #7d766f;
-		--code-active: #211f1e;
-		--code-selection: #5a2730;
-		--code-match: #3a2328;
+		--code-bg: #171c24;
+		--code-fg: #e4e9f2;
+		--code-muted: #6e788a;
+		--code-active: #1e2430;
+		--code-selection: #2c3d5e;
+		--code-match: #452530;
 
 		--syn-keyword: #ff7a8a;
 		--syn-structure: #ff9aa6;
-		--syn-type: #6cc4e0;
+		--syn-type: #6cc8e6;
 		--syn-operator: #f0a35e;
 		--syn-number: #c4a5ff;
 		--syn-string: #8fd6a4;
-		--syn-comment: #7d766f;
+		--syn-comment: #8590a3;
 		--syn-def: #ffffff;
-		--syn-function: #8ab8ff;
+		--syn-function: #8ab4ff;
 
 		color-scheme: dark;
 	}
+}
+:root[data-theme='dark'] {
+	--paper: #14181f;
+	--surface: #1a1f28;
+	--ink: #e4e9f2;
+	--pencil: #9aa4b5;
+	--rule: #2a3140;
+	--rule-strong: #3a4356;
+	--grid: #1c222c;
+	--red: #ff5c70;
+	--red-ink: #1a0b0e;
+	--red-soft: #3a1d24;
+	--danger: #ff6b7d;
+	--warn: #e8b44c;
+	--ok: #5cc28a;
+	--focus: #8ab4ff;
+	--shadow: 0 1px 0 var(--rule), 0 16px 40px -18px rgb(0 0 0 / 0.7);
+
+	--code-bg: #171c24;
+	--code-fg: #e4e9f2;
+	--code-muted: #6e788a;
+	--code-active: #1e2430;
+	--code-selection: #2c3d5e;
+	--code-match: #452530;
+
+	--syn-keyword: #ff7a8a;
+	--syn-structure: #ff9aa6;
+	--syn-type: #6cc8e6;
+	--syn-operator: #f0a35e;
+	--syn-number: #c4a5ff;
+	--syn-string: #8fd6a4;
+	--syn-comment: #8590a3;
+	--syn-def: #ffffff;
+	--syn-function: #8ab4ff;
+
+	color-scheme: dark;
 }
 
 *,
@@ -75,13 +153,128 @@
 *::after {
 	box-sizing: border-box;
 }
+html {
+	-webkit-text-size-adjust: 100%;
+}
 html,
 body {
 	margin: 0;
-	background: var(--bg);
-	color: var(--fg);
+	background: var(--paper);
+	color: var(--ink);
 	font-family: var(--font-ui);
+	font-size: 16px;
+	line-height: 1.5;
+}
+code,
+pre,
+kbd {
+	font-family: var(--font-mono);
+}
+kbd {
+	font-size: 0.85em;
+	padding: 0.05em 0.4em;
+	border: 1px solid var(--rule-strong);
+	border-bottom-width: 2px;
+	border-radius: 4px;
+	background: var(--surface);
+	white-space: nowrap;
 }
 a {
-	color: var(--accent);
+	color: var(--red);
+	text-underline-offset: 0.18em;
+	text-decoration-thickness: 1px;
+}
+a:hover {
+	text-decoration-thickness: 2px;
+}
+h1,
+h2,
+h3 {
+	line-height: 1.15;
+	font-weight: 700;
+	letter-spacing: -0.01em;
+}
+:focus-visible {
+	outline: 2px solid var(--focus);
+	outline-offset: 2px;
+}
+::selection {
+	background: var(--code-selection);
+}
+
+/* buttons shared by every page */
+.btn {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	font: inherit;
+	font-size: 14px;
+	font-weight: 560;
+	line-height: 1.2;
+	padding: 7px 13px;
+	border-radius: var(--radius);
+	border: 1px solid var(--rule-strong);
+	background: var(--surface);
+	color: var(--ink);
+	text-decoration: none;
+	cursor: pointer;
+	white-space: nowrap;
+}
+.btn:hover:not(:disabled) {
+	border-color: var(--ink);
+	text-decoration: none;
+}
+.btn:disabled {
+	opacity: 0.45;
+	cursor: default;
+}
+.btn-run {
+	background: var(--red);
+	border-color: var(--red);
+	color: var(--red-ink);
+	font-weight: 700;
+}
+.btn-run:hover:not(:disabled) {
+	border-color: var(--red);
+	filter: brightness(1.08);
+}
+.btn-stop {
+	background: var(--ink);
+	border-color: var(--ink);
+	color: var(--paper);
+	font-weight: 700;
+}
+.btn-stop:hover:not(:disabled) {
+	border-color: var(--ink);
+}
+.btn .glyph {
+	font-size: 0.75em;
+}
+
+/* squared exercise paper */
+.paper-grid {
+	background-color: var(--paper);
+	background-image:
+		linear-gradient(var(--grid) 1px, transparent 1px),
+		linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+	background-size: 24px 24px;
+	background-position: -1px -1px;
+}
+
+.sr-only {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	overflow: hidden;
+	clip-path: inset(50%);
+	white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	*,
+	*::before,
+	*::after {
+		animation-duration: 0.01ms !important;
+		transition-duration: 0.01ms !important;
+	}
 }

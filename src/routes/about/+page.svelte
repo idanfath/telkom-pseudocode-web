@@ -6,6 +6,7 @@
 
 <svelte:head>
 	<title>About · Telkom Pseudocode</title>
+	<meta property="og:title" content="About · Telkom Pseudocode" />
 	<meta name="description" content="About the Telkom Pseudocode online editor: what runs where, credits, versions and the changelog." />
 </svelte:head>
 
@@ -49,13 +50,19 @@
 
 <style>
 	.wrap {
-		max-width: 760px;
+		max-width: 720px;
 		margin: 0 auto;
-		padding: 32px 16px 64px;
-		line-height: 1.6;
+		padding: 40px 16px 72px;
+		line-height: 1.65;
+	}
+	h1 {
+		font-size: 34px;
 	}
 	h1 {
 		margin: 0 0 12px;
+	}
+	section > p:first-child {
+		font-size: 18px;
 	}
 	h2 {
 		margin: 40px 0 8px;
@@ -67,10 +74,8 @@
 		margin: 24px 0;
 	}
 	.versions div {
-		background: var(--surface);
-		border: 1px solid var(--line);
-		border-radius: 8px;
-		padding: 10px 14px;
+		padding: 2px 0 2px 14px;
+		border-left: 2px solid var(--red);
 	}
 	dt {
 		font-size: 12px;
@@ -93,7 +98,9 @@
 		border-radius: 3px;
 	}
 	.changelog :global(h3) {
-		margin: 28px 0 4px;
+		margin: 32px 0 4px;
+		padding-top: 16px;
+		border-top: 1px solid var(--rule);
 		font-family: var(--font-mono);
 	}
 	.changelog :global(ul) {

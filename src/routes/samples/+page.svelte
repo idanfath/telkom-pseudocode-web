@@ -5,28 +5,31 @@
 
 <svelte:head>
 	<title>Samples · Telkom Pseudocode</title>
-	<meta name="description" content="Example Telkom University pseudocode programs: input, control flow, arrays, structs, procedures, recursion and linked lists. Open any of them in the editor and run it." />
+	<meta name="description" content="Example Telkom University pseudocode programs, from a first greeting to linked lists. Open any of them in the editor and run it." />
+	<meta property="og:title" content="Samples · Telkom Pseudocode" />
+	<meta property="og:description" content="Example pseudocode programs, from a first greeting to linked lists." />
 </svelte:head>
 
 <div class="wrap">
 	<header class="intro">
 		<h1>Samples</h1>
-		<p>Small, complete programs that pass the checker. Open one, run it, then edit a copy.</p>
+		<p>
+			Complete programs that pass the checker, in roughly the order the course teaches them. Open one in the editor to run
+			it, then choose <em>Edit a copy</em> to change it.
+		</p>
 	</header>
 
-	<ol class="grid">
+	<ol class="list">
 		{#each data.samples as s (s.id)}
-			<li class="card" id={s.id}>
-				<div class="meta">
+			<li id={s.id}>
+				<div class="about">
 					<h2>{s.title}</h2>
 					<p>{s.summary}</p>
-					<p class="facts">
-						<span>{s.lines} lines</span>
-						{#if s.asks}<span class="asks">asks for input</span>{/if}
-					</p>
+					{#if s.asks}<p class="asks">Asks you for input when it runs.</p>{/if}
+					<a class="btn" href="/editor#sample={s.id}">Open in the editor</a>
 				</div>
-				<pre class="code"><code>{@html s.html}</code></pre>
-				<a class="open" href="/editor#sample={s.id}">Open in editor <span aria-hidden="true">→</span></a>
+				<!-- svelte-ignore a11y_no_noninteractive_tabindex (a scrollable box must take focus to scroll by keyboard) -->
+				<pre class="code" tabindex="0" role="region" aria-label="{s.title} program, {s.lines} lines"><code>{@html s.html}</code></pre>
 			</li>
 		{/each}
 	</ol>
@@ -34,74 +37,78 @@
 
 <style>
 	.wrap {
-		max-width: 1180px;
+		max-width: 1100px;
 		margin: 0 auto;
-		padding: 32px 16px 64px;
+		padding: 40px 16px 72px;
 	}
-	.intro h1 {
-		margin: 0 0 6px;
+	.intro {
+		max-width: 40rem;
+		margin-bottom: 32px;
+	}
+	h1 {
+		margin: 0 0 8px;
+		font-size: 34px;
 	}
 	.intro p {
-		margin: 0 0 24px;
-		color: var(--muted);
+		margin: 0;
+		color: var(--pencil);
+		font-size: 17px;
 	}
-	.grid {
+	.list {
 		list-style: none;
 		margin: 0;
 		padding: 0;
+		border-top: 1px solid var(--rule-strong);
+	}
+	li {
 		display: grid;
-		grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr));
-		gap: 16px;
-	}
-	.card {
-		display: flex;
-		flex-direction: column;
-		background: var(--surface);
-		border: 1px solid var(--line);
-		border-radius: 10px;
-		overflow: hidden;
-	}
-	.meta {
-		padding: 14px 16px 10px;
+		grid-template-columns: minmax(0, 1fr) minmax(0, 1.7fr);
+		gap: 32px;
+		padding: 28px 0;
+		border-bottom: 1px solid var(--rule);
+		scroll-margin-top: 16px;
 	}
 	h2 {
-		margin: 0 0 4px;
-		font-size: 18px;
+		font-size: 21px;
+		margin: 0 0 6px;
 	}
-	.meta p {
-		margin: 0;
-		color: var(--muted);
+	.about p {
+		margin: 0 0 12px;
+		color: var(--pencil);
+		max-width: 30rem;
+	}
+	.about .asks {
+		color: var(--ink);
 		font-size: 14px;
 	}
-	.facts {
-		display: flex;
-		gap: 10px;
-		margin-top: 8px !important;
-		font-size: 12px !important;
-	}
-	.asks {
-		color: var(--accent);
+	.asks::before {
+		content: '';
+		display: inline-block;
+		width: 7px;
+		height: 7px;
+		margin-right: 8px;
+		border-radius: 50%;
+		background: var(--red);
+		vertical-align: 0.1em;
 	}
 	.code {
 		margin: 0;
-		flex: 1;
-		max-height: 260px;
-		overflow: hidden;
-		padding: 10px 16px;
+		max-height: 340px;
+		overflow: auto;
+		padding: 14px 18px;
 		background: var(--code-bg);
-		border-top: 1px solid var(--line);
-		font-family: var(--font-mono);
-		font-size: 12.5px;
-		line-height: 1.5;
-		mask-image: linear-gradient(to bottom, #000 75%, transparent);
+		border: 1px solid var(--rule);
+		border-radius: 6px;
+		font-size: 13px;
+		line-height: 1.6;
 	}
-	.open {
-		padding: 10px 16px;
-		border-top: 1px solid var(--line);
-		font-weight: 600;
-		text-decoration: none;
-	}
-	.open:hover {
-		background: var(--code-active);
+	@media (max-width: 760px) {
+		li {
+			grid-template-columns: 1fr;
+			gap: 14px;
+		}
+		.code {
+			max-height: 260px;
+		}
 	}
 </style>

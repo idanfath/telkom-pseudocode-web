@@ -3,6 +3,7 @@
 	// Your own code is saved in this browser as you type. A shared link or a sample opens
 	// read-only above it, so it never replaces your work unless you choose "Edit a copy".
 	import { onMount, tick } from 'svelte';
+	import { replaceState } from '$app/navigation';
 	import type { Diagnostic } from 'telkom-pseudocode';
 	import Editor from '#lib/editor/Editor.svelte';
 	import Problems from '#lib/editor/Problems.svelte';
@@ -52,7 +53,7 @@
 			code = s.code;
 		} else {
 			if (h) say('That link is damaged or incomplete, so your own code is shown.', 'warn', 6000);
-			if (h) history.replaceState(history.state, '', location.pathname);
+			if (h) replaceState(location.pathname, {});
 			view = { kind: 'own' };
 			code = loadCode() ?? STARTER;
 		}
@@ -68,7 +69,7 @@
 	});
 
 	function leaveShared() {
-		history.replaceState(history.state, '', location.pathname);
+		replaceState(location.pathname, {});
 	}
 
 	/** Make the shared code or sample your own, replacing what is saved here. */
@@ -172,42 +173,50 @@
 
 <div class="page">
 	<div class="toolbar" role="toolbar" aria-label="Editor">
-		<div class="group">
-			{#if running}
-				<button class="primary stop" onclick={() => panel.stop()} title="Stop (Ctrl+C in the run panel)">
-					<span class="icon" aria-hidden="true">■</span> Stop
-				</button>
-			{:else}
-				<button class="primary" onclick={run} disabled={!ready} title="Run (Ctrl+Enter)">
-					<span class="icon" aria-hidden="true">▶</span> Run
-				</button>
-			{/if}
-		</div>
-		<div class="group">
-			<label class="select">
-				<span class="sr">Samples</span>
-				<select onchange={pickSample} aria-label="Open a sample">
-					<option value="">Samples…</option>
-					{#each samples as s (s.id)}
-						<option value={s.id}>{s.title}</option>
-					{/each}
-				</select>
-			</label>
-			<button onclick={() => fileInput.click()} title="Open a .pseudo file">Open</button>
-			<input bind:this={fileInput} type="file" accept=".pseudo,.tpseudo,.txt,text/plain" onchange={openFile} hidden />
-			<button onclick={download} title="Download as {fileNameFor(code)}">Download</button>
-			<button onclick={share} disabled={!ready} title="Copy a link to this code">Share</button>
-		</div>
+		{#if running}
+			<button class="btn btn-stop" onclick={() => panel.stop()} title="Stop the program (Ctrl+C in the run panel)">
+				<span class="glyph" aria-hidden="true">■</span> Stop
+			</button>
+		{:else}
+			<button class="btn btn-run" onclick={run} disabled={!ready} title="Run (Ctrl+Enter)">
+				<span class="glyph" aria-hidden="true">▶</span> Run
+			</button>
+		{/if}
+		<span class="sep" aria-hidden="true"></span>
+		<select class="btn" onchange={pickSample} aria-label="Open a sample">
+			<option value="">Samples</option>
+			{#each samples as s (s.id)}
+				<option value={s.id}>{s.title}</option>
+			{/each}
+		</select>
+		<button class="btn" onclick={() => fileInput.click()} title="Open a .pseudo file from this device">Open</button>
+		<input bind:this={fileInput} type="file" accept=".pseudo,.tpseudo,.txt,text/plain" onchange={openFile} hidden />
+		<button class="btn" onclick={download} title="Save as {fileNameFor(code)}">Download</button>
+		<button class="btn" onclick={share} disabled={!ready} title="Copy a link that opens this code">Share</button>
 		<p class="notice {noticeTone}" role="status" aria-live="polite">{notice}</p>
+		<button class="btn keys-toggle" popovertarget="keys" title="Keyboard shortcuts" aria-label="Keyboard shortcuts">?</button>
+		<div id="keys" class="keys" popover>
+			<h2>Keyboard</h2>
+			<dl>
+				<div><dt><kbd>Ctrl</kbd> <kbd>Enter</kbd></dt><dd>Run (also <kbd>Ctrl</kbd> <kbd>F5</kbd>)</dd></div>
+				<div><dt><kbd>Ctrl</kbd> <kbd>C</kbd></dt><dd>Stop, in the run panel</dd></div>
+				<div><dt><kbd>Ctrl</kbd> <kbd>Space</kbd></dt><dd>Suggest names and keywords</dd></div>
+				<div><dt><kbd>F2</kbd></dt><dd>Rename everywhere</dd></div>
+				<div><dt><kbd>F12</kbd></dt><dd>Go to the declaration (or <kbd>Ctrl</kbd>+click)</dd></div>
+				<div><dt><kbd>Ctrl</kbd> <kbd>F</kbd></dt><dd>Find and replace</dd></div>
+				<div><dt><kbd>Ctrl</kbd> <kbd>/</kbd></dt><dd>Comment lines in or out</dd></div>
+				<div><dt><kbd>Ctrl</kbd> <kbd>Z</kbd></dt><dd>Undo</dd></div>
+				<div><dt><kbd>Esc</kbd> <kbd>Tab</kbd></dt><dd>Leave the editor (Tab indents inside it)</dd></div>
+			</dl>
+			<p>On a Mac, <kbd>Cmd</kbd> instead of <kbd>Ctrl</kbd>.</p>
+		</div>
 	</div>
 
 	{#if view.kind === 'shared'}
 		<div class="banner" role="region" aria-label="Read-only code">
-			<p><strong>{view.label}</strong> · read-only. Your own code is safe.</p>
-			<div class="group">
-				<button class="primary" onclick={fork}>Edit a copy</button>
-				<button onclick={backToMine}>Back to my code</button>
-			</div>
+			<p><strong>{view.label}</strong>, read-only. Your own code is still saved.</p>
+			<button class="btn btn-run" onclick={fork}>Edit a copy</button>
+			<button class="btn" onclick={backToMine}>Back to my code</button>
 		</div>
 	{/if}
 
@@ -237,95 +246,111 @@
 		display: flex;
 		flex-direction: column;
 		height: calc(100dvh - var(--header-h, 52px));
-		min-height: 420px;
+		min-height: 440px;
 	}
 	.toolbar {
+		position: relative;
 		display: flex;
 		align-items: center;
 		flex-wrap: wrap;
-		gap: 8px 12px;
+		gap: 6px;
 		padding: 8px 12px;
-		border-bottom: 1px solid var(--line);
+		border-bottom: 1px solid var(--rule);
 		background: var(--surface);
 	}
-	.group {
-		display: flex;
-		align-items: center;
-		gap: 6px;
-		flex-wrap: wrap;
+	.sep {
+		width: 1px;
+		height: 22px;
+		margin: 0 4px;
+		background: var(--rule);
 	}
-	button,
-	select {
-		font: inherit;
-		font-size: 14px;
-		color: var(--fg);
-		background: var(--bg);
-		border: 1px solid var(--line);
-		border-radius: 6px;
-		padding: 5px 12px;
-		cursor: pointer;
-	}
-	button:hover:not(:disabled),
-	select:hover {
-		border-color: var(--muted);
-	}
-	button:disabled {
-		opacity: 0.5;
-		cursor: default;
-	}
-	.primary {
-		background: var(--accent);
-		border-color: var(--accent);
-		color: var(--accent-fg);
-		font-weight: 600;
-	}
-	.primary:hover:not(:disabled) {
-		border-color: var(--accent);
-		filter: brightness(1.08);
-	}
-	.stop {
-		background: var(--fg);
-		border-color: var(--fg);
-		color: var(--bg);
-	}
-	.icon {
-		font-size: 11px;
-		margin-right: 2px;
+	select.btn {
+		appearance: none;
+		padding-right: 28px;
+		background-image: linear-gradient(45deg, transparent 50%, currentColor 50%), linear-gradient(135deg, currentColor 50%, transparent 50%);
+		background-position: calc(100% - 15px) 52%, calc(100% - 10px) 52%;
+		background-size: 5px 5px;
+		background-repeat: no-repeat;
 	}
 	.notice {
-		margin: 0 0 0 auto;
+		margin: 0 4px 0 auto;
 		font-size: 13px;
-		color: var(--muted);
+		color: var(--pencil);
 		min-height: 1.2em;
+		text-align: right;
 	}
 	.notice.warn {
 		color: var(--warn);
 	}
+	.keys-toggle {
+		width: 32px;
+		justify-content: center;
+		padding-inline: 0;
+	}
+	.keys {
+		margin: 0;
+		inset: auto;
+		top: calc(var(--header-h) + 50px);
+		right: 12px;
+		left: auto;
+		position: fixed;
+		width: min(380px, calc(100vw - 24px));
+		padding: 14px 16px;
+		border: 1px solid var(--rule-strong);
+		border-radius: 8px;
+		background: var(--surface);
+		color: var(--ink);
+		box-shadow: var(--shadow);
+		font-size: 14px;
+	}
+	.keys h2 {
+		font-size: 15px;
+		margin: 0 0 8px;
+	}
+	.keys dl {
+		margin: 0;
+		display: grid;
+		gap: 6px;
+	}
+	.keys dl div {
+		display: grid;
+		grid-template-columns: 9.5em 1fr;
+		gap: 8px;
+		align-items: baseline;
+	}
+	.keys dd {
+		margin: 0;
+		color: var(--pencil);
+	}
+	.keys p {
+		margin: 10px 0 0;
+		font-size: 13px;
+		color: var(--pencil);
+	}
 	.banner {
 		display: flex;
 		align-items: center;
-		justify-content: space-between;
 		flex-wrap: wrap;
 		gap: 8px;
 		padding: 8px 12px;
-		background: var(--code-match);
-		border-bottom: 1px solid var(--line);
+		background: var(--red-soft);
+		border-bottom: 1px solid var(--rule);
 		font-size: 14px;
 	}
 	.banner p {
-		margin: 0;
+		margin: 0 auto 0 0;
 	}
 	.work {
 		flex: 1;
 		min-height: 0;
 		display: grid;
-		grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+		grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
 	}
 	.code {
 		display: flex;
 		flex-direction: column;
 		min-height: 0;
-		border-right: 1px solid var(--line);
+		border-right: 1px solid var(--rule);
 	}
 	.editor-wrap {
 		flex: 1;
@@ -334,13 +359,6 @@
 	}
 	.out {
 		min-height: 0;
-	}
-	.sr {
-		position: absolute;
-		width: 1px;
-		height: 1px;
-		overflow: hidden;
-		clip-path: inset(50%);
 	}
 
 	@media (max-width: 800px) {
@@ -353,18 +371,28 @@
 		}
 		.code {
 			border-right: 0;
-			border-bottom: 1px solid var(--line);
+			border-bottom: 1px solid var(--rule);
 		}
 		.editor-wrap {
-			height: 55dvh;
+			height: 58dvh;
+			min-height: 280px;
 			flex: none;
 		}
 		.out {
-			height: 45dvh;
+			height: 42dvh;
+			min-height: 220px;
 		}
 		.notice {
+			order: 10;
 			flex-basis: 100%;
+			text-align: left;
 			margin: 0;
+		}
+		.notice:empty {
+			display: none;
+		}
+		.sep {
+			display: none;
 		}
 	}
 </style>
