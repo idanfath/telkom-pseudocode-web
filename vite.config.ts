@@ -31,7 +31,13 @@ export default defineConfig({
 					filename.split(/[/\\]/).includes('node_modules') ? undefined : true
 			},
 			// Fully static: every page is prerendered, unknown paths get the 404 page.
-			adapter: adapter({ fallback: '404.html' })
+			adapter: adapter({ fallback: '404.html' }),
+			prerender: {
+				// '/editor#sample=hello' and '#code=...' are editor state, not element ids
+				handleMissingId: ({ id, message }) => {
+					if (!/^(sample|code)=/.test(id)) throw new Error(message);
+				}
+			}
 		})
 	],
 	// the run worker is an ES module, so it can share chunks with the page
