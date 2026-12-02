@@ -1,6 +1,7 @@
+import { fileURLToPath } from 'node:url';
 import adapter from '@sveltejs/adapter-static';
 import { sveltekit } from '@sveltejs/kit/vite';
-import { defineConfig } from 'vite';
+import { defineConfig, type Connect, type Plugin } from 'vite';
 
 // Interactive input() blocks the run's Web Worker on a SharedArrayBuffer, which browsers only
 // allow on a cross-origin isolated page. Production sets the same headers in static/_headers.
@@ -9,8 +10,20 @@ const isolation = {
 	'Cross-Origin-Embedder-Policy': 'require-corp'
 };
 
+// Vite's server.headers skips the pages SvelteKit renders, so set them on every response.
+const setIsolation: Connect.NextHandleFunction = (_req, res, next) => {
+	for (const [k, v] of Object.entries(isolation)) res.setHeader(k, v);
+	next();
+};
+const crossOriginIsolation: Plugin = {
+	name: 'cross-origin-isolation',
+	configureServer: (server) => void server.middlewares.use(setIsolation),
+	configurePreviewServer: (server) => void server.middlewares.use(setIsolation)
+};
+
 export default defineConfig({
 	plugins: [
+		crossOriginIsolation,
 		sveltekit({
 			compilerOptions: {
 				// Force runes mode for the project, except for libraries. Can be removed in svelte 6.
@@ -21,6 +34,10 @@ export default defineConfig({
 			adapter: adapter({ fallback: '404.html' })
 		})
 	],
-	server: { headers: isolation },
-	preview: { headers: isolation }
+	// the run worker is an ES module, so it can share chunks with the page
+	worker: { format: 'es' },
+	resolve: {
+		// RunSession's Node runner is never used here (the site passes its own startRun)
+		alias: { worker_threads: fileURLToPath(new URL('./src/lib/run/no-worker-threads.ts', import.meta.url)) }
+	}
 });
