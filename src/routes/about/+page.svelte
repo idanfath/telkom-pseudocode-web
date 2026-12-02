@@ -97,6 +97,9 @@
 		padding: 0.05em 0.3em;
 		border-radius: 3px;
 	}
+	.changelog {
+		overflow-wrap: anywhere; /* runs like a/b/c with no break, on a phone */
+	}
 	.changelog :global(h3) {
 		margin: 32px 0 4px;
 		padding-top: 16px;
