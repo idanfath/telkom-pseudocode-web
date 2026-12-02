@@ -137,11 +137,30 @@
 		say(`Opened ${file.name}.`);
 	}
 
-	function pickSample(e: Event) {
-		const select = e.currentTarget as HTMLSelectElement;
-		const id = select.value;
-		select.value = '';
-		if (id) location.hash = 'sample=' + id;
+	// ---------- the samples menu: a button that opens a list, below it ----------
+	let samplesBtn = $state<HTMLButtonElement>();
+	let samplesMenu = $state<HTMLDivElement>();
+
+	function placeSamples(e: ToggleEvent) {
+		if (e.newState !== 'open' || !samplesBtn || !samplesMenu) return;
+		const r = samplesBtn.getBoundingClientRect();
+		samplesMenu.style.top = `${r.bottom + 6}px`;
+		samplesMenu.style.left = `${Math.max(12, Math.min(r.left, innerWidth - samplesMenu.offsetWidth - 12))}px`;
+		samplesMenu.querySelector<HTMLButtonElement>('button')?.focus();
+	}
+
+	function samplesKeys(e: KeyboardEvent) {
+		if (e.key !== 'ArrowDown' && e.key !== 'ArrowUp') return;
+		e.preventDefault();
+		const items = [...samplesMenu!.querySelectorAll<HTMLButtonElement>('button')];
+		const at = items.indexOf(document.activeElement as HTMLButtonElement);
+		const next = e.key === 'ArrowDown' ? at + 1 : at - 1;
+		items[(next + items.length) % items.length]?.focus();
+	}
+
+	function pickSample(id: string) {
+		samplesMenu?.hidePopover();
+		location.hash = 'sample=' + id;
 	}
 
 	function onKey(e: KeyboardEvent) {
@@ -183,12 +202,22 @@
 			</button>
 		{/if}
 		<span class="sep" aria-hidden="true"></span>
-		<select class="btn" onchange={pickSample} aria-label="Open a sample">
-			<option value="">Samples</option>
-			{#each samples as s (s.id)}
-				<option value={s.id}>{s.title}</option>
-			{/each}
-		</select>
+		<button class="btn" bind:this={samplesBtn} popovertarget="samples-menu" title="Open an example program">
+			Samples <span class="caret" aria-hidden="true"></span>
+		</button>
+		<div id="samples-menu" class="menu" role="dialog" aria-label="Samples" tabindex="-1" popover bind:this={samplesMenu} ontoggle={placeSamples} onkeydown={samplesKeys}>
+			<p class="menu-note">Example programs. One opens read-only, and your own code stays saved.</p>
+			<ul>
+				{#each samples as s (s.id)}
+					<li>
+						<button onclick={() => pickSample(s.id)}>
+							<span class="menu-title">{s.title}</span>
+							<span class="menu-sum">{s.summary}</span>
+						</button>
+					</li>
+				{/each}
+			</ul>
+		</div>
 		<button class="btn" onclick={() => fileInput.click()} title="Open a .pseudo file from this device">Open</button>
 		<input bind:this={fileInput} type="file" accept=".pseudo,.tpseudo,.txt,text/plain" onchange={openFile} hidden />
 		<button class="btn" onclick={download} title="Save as {fileNameFor(code)}">Download</button>
@@ -264,13 +293,65 @@
 		margin: 0 4px;
 		background: var(--rule);
 	}
-	select.btn {
-		appearance: none;
-		padding-right: 28px;
-		background-image: linear-gradient(45deg, transparent 50%, currentColor 50%), linear-gradient(135deg, currentColor 50%, transparent 50%);
-		background-position: calc(100% - 15px) 52%, calc(100% - 10px) 52%;
-		background-size: 5px 5px;
-		background-repeat: no-repeat;
+	.caret {
+		width: 0;
+		height: 0;
+		margin-left: 2px;
+		border: 4px solid transparent;
+		border-top: 5px solid currentColor;
+		border-bottom: 0;
+	}
+	.menu {
+		margin: 0;
+		inset: auto;
+		position: fixed;
+		width: min(360px, calc(100vw - 24px));
+		max-height: min(70dvh, 520px);
+		overflow: auto;
+		padding: 6px;
+		border: 1px solid var(--rule-strong);
+		border-radius: 8px;
+		background: var(--surface);
+		color: var(--ink);
+		box-shadow: var(--shadow);
+	}
+	.menu-note {
+		margin: 4px 8px 8px;
+		font-size: 13px;
+		color: var(--pencil);
+	}
+	.menu ul {
+		list-style: none;
+		margin: 0;
+		padding: 0;
+	}
+	.menu li button {
+		display: grid;
+		gap: 1px;
+		width: 100%;
+		padding: 7px 10px 7px 12px;
+		border: 0;
+		border-left: 3px solid transparent;
+		border-radius: 4px;
+		background: none;
+		color: inherit;
+		font: inherit;
+		text-align: left;
+		cursor: pointer;
+	}
+	.menu li button:hover,
+	.menu li button:focus-visible {
+		background: var(--red-soft);
+		border-left-color: var(--red);
+		outline: none;
+	}
+	.menu-title {
+		font-weight: 620;
+		font-size: 14px;
+	}
+	.menu-sum {
+		font-size: 13px;
+		color: var(--pencil);
 	}
 	.notice {
 		margin: 0 4px 0 auto;
