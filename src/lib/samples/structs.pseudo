@@ -1,0 +1,17 @@
+program tipe_bentukan
+kamus
+  type Mahasiswa : <
+    nama : string,
+    umur : integer
+  >
+  daftar : array[0..1] of Mahasiswa
+  i : integer
+algoritma
+  daftar[0].nama = "Aep"
+  daftar[0].umur = 20
+  daftar[1].nama = "Siti"
+  daftar[1].umur = 19
+  for i = 0 to 1 do
+    output(daftar[i].nama, daftar[i].umur)
+  endfor
+endprogram

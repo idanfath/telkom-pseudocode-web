@@ -1,0 +1,34 @@
+program alur_kendali
+kamus
+  nilai, i, jumlah : integer
+algoritma
+  nilai = 3
+  if nilai > 5 then
+    output("besar")
+  else if nilai == 3 then
+    output("tiga")
+  else
+    output("kecil")
+  endif
+  case nilai of
+    1:
+      output("satu")
+    2, 3:
+      output("dua atau tiga")
+    else:
+      output("lainnya")
+  endcase
+  jumlah = 0
+  for i = 1 to 5 do
+    jumlah = jumlah + i
+  endfor
+  output("jumlah for:", jumlah)
+  while jumlah > 0 do
+    jumlah = jumlah - 3
+  endwhile
+  output("sisa while:", jumlah)
+  repeat
+    jumlah = jumlah + 1
+  until jumlah >= 3
+  output("hasil repeat:", jumlah)
+endprogram

@@ -2,7 +2,9 @@
 	// Step 2 scaffold: proves runs on a Web Worker, with input() typed while the program waits.
 	// The real editor replaces this page.
 	import { onMount } from 'svelte';
-	import type { RunControl } from 'telkom-pseudocode';
+	import type { Diagnostic, RunControl } from 'telkom-pseudocode';
+	import Editor from '#lib/editor/Editor.svelte';
+	let diags: Diagnostic[] = $state([]);
 
 	let runner: typeof import('#lib/run/runner.ts') | null = $state(null);
 	let text = $state(`program sapa
@@ -59,7 +61,8 @@ endprogram`);
 
 <h1>Editor</h1>
 <p data-testid="isolation">isolated: {runner ? String(runner.canInteract()) : '…'}</p>
-<textarea bind:value={text} rows="12" cols="60"></textarea>
+<div style="height: 360px; border: 1px solid var(--line)"><Editor bind:value={text} onDiagnostics={(d) => (diags = d)} onRun={start} /></div>
+<ul data-testid="problems">{#each diags as d, i (i)}<li>{d.line + 1}:{d.col + 1} {d.msg}</li>{/each}</ul>
 <p>
 	<button onclick={start} disabled={!runner}>Run</button>
 	<button onclick={() => run?.kill()}>Stop</button>

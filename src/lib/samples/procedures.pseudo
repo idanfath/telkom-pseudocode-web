@@ -1,0 +1,30 @@
+program prosedur_tukar
+kamus
+  a, b : integer
+algoritma
+  a = 10
+  b = 20
+  output("sebelum:", a, b)
+  tukar(a, b)
+  output("sesudah:", a, b)
+  tambah_satu(a)
+  output("ditambah 1:", a)
+endprogram
+
+procedure tukar(in/out x, in/out y : integer)
+{ I.S. x dan y terdefinisi
+  F.S. nilai x dan y bertukar }
+kamus
+  t : integer
+algoritma
+  t = x
+  x = y
+  y = t
+endprocedure
+
+procedure tambah_satu(in/out v : integer)
+{ I.S. v terdefinisi
+  F.S. v bertambah 1 }
+algoritma
+  v = v + 1
+endprocedure

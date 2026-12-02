@@ -57,3 +57,14 @@ declare module 'telkom-pseudocode' {
 declare module 'telkom-pseudocode/lang/run-protocol' {
 	export { serveRun, runOnceWith, startRunWith } from 'telkom-pseudocode';
 }
+
+declare module 'telkom-pseudocode/lang/lexer' {
+	import type { Token } from 'telkom-pseudocode';
+	export { tokenize, KEYWORDS, BASE_TYPES, BUILTIN_FUNCTIONS } from 'telkom-pseudocode';
+	export function tokenizeLine(line: string, lineNo: number, state: { inComment: boolean }): Token[];
+	export const UNIT_OPEN: string[];
+	export const UNIT_CLOSE: string[];
+	export const SECTION: string[];
+	export const STATEMENT: string[];
+	export const MODES: string[];
+}

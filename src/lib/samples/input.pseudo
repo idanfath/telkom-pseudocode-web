@@ -1,0 +1,12 @@
+program aritmetika_input
+kamus
+  a, b : integer
+algoritma
+  output("Masukkan dua bilangan bulat:")
+  input(a, b)
+  output("Jumlah:", a + b)
+  output("Selisih:", a - b)
+  output("Kali:", a * b)
+  output("Bagi (div):", a div b)
+  output("Sisa (mod):", a mod b)
+endprogram

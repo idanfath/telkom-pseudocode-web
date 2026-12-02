@@ -1,0 +1,87 @@
+/* Site tokens. Light by default; dark follows the system unless the page sets data-theme. */
+:root {
+	--font-ui: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+	--font-mono: ui-monospace, 'Cascadia Code', 'JetBrains Mono', Menlo, Consolas, monospace;
+
+	--bg: #f7f5f2;
+	--surface: #ffffff;
+	--fg: #1d1b19;
+	--muted: #6b655f;
+	--line: #e2ddd6;
+	--accent: #c41e34;
+	--accent-fg: #ffffff;
+	--danger: #c41e34;
+	--warn: #b7791f;
+	--ok: #2f7d4f;
+	--shadow: 0 6px 24px rgb(0 0 0 / 0.08);
+
+	--code-bg: #ffffff;
+	--code-fg: #24292f;
+	--code-muted: #8c8680;
+	--code-active: #f6f2ec;
+	--code-selection: #f3cdd3;
+	--code-match: #fbe7ea;
+
+	--syn-keyword: #b0172e;
+	--syn-structure: #8a1022;
+	--syn-type: #1f6f8b;
+	--syn-operator: #9a4f00;
+	--syn-number: #6f42c1;
+	--syn-string: #2f7d4f;
+	--syn-comment: #8c8680;
+	--syn-def: #1d1b19;
+	--syn-function: #0b5394;
+
+	color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+	:root:not([data-theme='light']) {
+		--bg: #141312;
+		--surface: #1c1a19;
+		--fg: #ece8e3;
+		--muted: #a39c95;
+		--line: #2e2b29;
+		--accent: #ff5a6e;
+		--accent-fg: #1a0b0e;
+		--danger: #ff6b7d;
+		--warn: #e3b341;
+		--ok: #5cc28a;
+		--shadow: 0 6px 24px rgb(0 0 0 / 0.4);
+
+		--code-bg: #191817;
+		--code-fg: #e6e1dc;
+		--code-muted: #7d766f;
+		--code-active: #211f1e;
+		--code-selection: #5a2730;
+		--code-match: #3a2328;
+
+		--syn-keyword: #ff7a8a;
+		--syn-structure: #ff9aa6;
+		--syn-type: #6cc4e0;
+		--syn-operator: #f0a35e;
+		--syn-number: #c4a5ff;
+		--syn-string: #8fd6a4;
+		--syn-comment: #7d766f;
+		--syn-def: #ffffff;
+		--syn-function: #8ab8ff;
+
+		color-scheme: dark;
+	}
+}
+
+*,
+*::before,
+*::after {
+	box-sizing: border-box;
+}
+html,
+body {
+	margin: 0;
+	background: var(--bg);
+	color: var(--fg);
+	font-family: var(--font-ui);
+}
+a {
+	color: var(--accent);
+}

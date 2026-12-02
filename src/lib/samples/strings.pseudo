@@ -1,0 +1,13 @@
+program olah_string
+kamus
+  s : string
+  c : char
+algoritma
+  s = "telkom"
+  output("panjang:", len(s))
+  c = s[1]
+  output("indeks 1:", c)
+  s[0] = "T"
+  output("ubah:", s)
+  output("gabung:", s + " Bandung")
+endprogram

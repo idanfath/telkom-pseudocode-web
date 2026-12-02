@@ -1,0 +1,22 @@
+program larik
+kamus
+  constant N : integer = 5
+  arr : array[0..N-1] of integer
+  i, jumlah, maks : integer
+algoritma
+  for i = 0 to N - 1 do
+    arr[i] = (i + 1) * 10
+  endfor
+  jumlah = 0
+  maks = arr[0]
+  i = 0
+  while i < N do
+    jumlah = jumlah + arr[i]
+    if arr[i] > maks then
+      maks = arr[i]
+    endif
+    i = i + 1
+  endwhile
+  output("jumlah:", jumlah)
+  output("maksimum:", maks)
+endprogram

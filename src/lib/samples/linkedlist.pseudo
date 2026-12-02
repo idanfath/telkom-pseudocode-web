@@ -1,0 +1,69 @@
+program senarai_berantai
+kamus
+  type Infotype : integer
+  type Address : pointer to ElmList
+  type ElmList : <
+    info : Infotype,
+    next : Address
+  >
+  type List : <
+    first : Address
+  >
+  L : List
+  p, q : Address
+  jumlah : integer
+algoritma
+  Create_List(L)
+  p = New_Element(10)
+  L.first = p
+  q = New_Element(20)
+  p->next = q
+  p = New_Element(30)
+  q->next = p
+  jumlah = 0
+  p = L.first
+  while p != NIL do
+    output("isi:", p->info)
+    jumlah = jumlah + p->info
+    p = p->next
+  endwhile
+  output("jumlah:", jumlah)
+  output("ada 20:", search(L, 20) != NIL)
+  p = L.first
+  while p != NIL do
+    q = p->next
+    deallocate(p)
+    p = q
+  endwhile
+  L.first = NIL
+endprogram
+
+procedure Create_List(in/out L : List)
+{ I.S. -
+  F.S. Pointer first dari List L bernilai NIL }
+algoritma
+  L.first = NIL
+endprocedure
+
+function New_Element(data : Infotype) -> Address
+{ Mengembalikan pointer ke elemen baru teralokasi }
+kamus
+  p : Address
+algoritma
+  allocate(p)
+  p->info = data
+  p->next = NIL
+  return p
+endfunction
+
+function search(L : List, v : Infotype) -> Address
+{ Mengembalikan pointer ke elemen berisi v jika ditemukan, atau NIL jika tidak ada }
+kamus
+  p : Address
+algoritma
+  p = L.first
+  while p != NIL and p->info != v do
+    p = p->next
+  endwhile
+  return p
+endfunction

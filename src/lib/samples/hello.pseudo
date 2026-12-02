@@ -1,0 +1,8 @@
+program halo
+kamus
+  nama : string
+algoritma
+  output("Siapa namamu?")
+  input(nama)
+  output("Halo, " + nama + "!")
+endprogram

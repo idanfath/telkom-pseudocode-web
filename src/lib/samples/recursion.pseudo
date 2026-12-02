@@ -1,0 +1,26 @@
+program rekursi
+kamus
+  n : integer
+algoritma
+  n = 6
+  output("faktorial:", faktorial(n))
+  output("fibonacci:", fibonacci(n))
+endprogram
+
+function faktorial(n : integer) -> integer
+{ Mengembalikan nilai n! secara rekursif }
+algoritma
+  if n <= 1 then
+    return 1
+  endif
+  return n * faktorial(n - 1)
+endfunction
+
+function fibonacci(n : integer) -> integer
+{ Mengembalikan suku ke-n barisan Fibonacci secara rekursif }
+algoritma
+  if n <= 1 then
+    return n
+  endif
+  return fibonacci(n - 1) + fibonacci(n - 2)
+endfunction
