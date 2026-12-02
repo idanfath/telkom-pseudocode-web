@@ -30,3 +30,35 @@
 <main>
 	{@render children()}
 </main>
+
+<style>
+	:global(:root) {
+		--header-h: 52px;
+	}
+	.site {
+		height: var(--header-h);
+		display: flex;
+		align-items: center;
+		gap: 16px;
+		padding: 0 16px;
+		border-bottom: 1px solid var(--line);
+		background: var(--surface);
+	}
+	.brand {
+		font-weight: 700;
+		color: var(--fg);
+		text-decoration: none;
+	}
+	nav {
+		display: flex;
+		gap: 14px;
+		margin-left: auto;
+	}
+	nav a {
+		color: var(--muted);
+		text-decoration: none;
+	}
+	nav a[aria-current='page'] {
+		color: var(--fg);
+	}
+</style>
