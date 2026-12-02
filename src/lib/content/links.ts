@@ -8,4 +8,4 @@ export const links = {
 };
 
 /** The deployed address, for link previews (og:image and og:url must be absolute). */
-export const SITE_URL = 'https://telkom-pseudocode-web.pages.dev';
+export const SITE_URL = 'https://pseudo.zidanbox.com';
